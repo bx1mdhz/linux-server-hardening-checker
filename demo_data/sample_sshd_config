@@ -1,0 +1,15 @@
+# Demo sshd_config — FAKE data for the demo server only.
+# Deliberately badly configured so the demo audit shows failures.
+# Do not copy this onto a real server.
+
+Port 22
+Protocol 2
+PermitRootLogin yes
+PasswordAuthentication yes
+PubkeyAuthentication yes
+ChallengeResponseAuthentication no
+UsePAM yes
+X11Forwarding yes
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server

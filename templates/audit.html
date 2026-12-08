@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audit #{{ audit.id }} — Linux Server Hardening Checker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+<h1>Audit #{{ audit.id }} <small>{{ audit.hostname }} — {{ audit.source }}</small></h1>
+<p class="sub">{{ audit.created_at }}</p>
+
+<div class="card">
+  <h2>Score: {{ audit.score }}/100 — {{ grade }}</h2>
+  <div class="bar-wrap"><div class="bar" style="width: {{ audit.score }}%"></div></div>
+  <div class="row">
+    <div><span class="stat">{{ audit.passed }}</span><br><span class="sub">passed</span></div>
+    <div><span class="stat">{{ audit.warned }}</span><br><span class="sub">warnings</span></div>
+    <div><span class="stat">{{ audit.failed }}</span><br><span class="sub">failed</span></div>
+    <div><span class="stat">{{ audit.na }}</span><br><span class="sub">not available</span></div>
+  </div>
+  <a class="btn" href="{{ url_for('report', audit_id=audit.id) }}">Download Markdown report</a>
+  <a class="btn" href="{{ url_for('index') }}">Back to audits</a>
+</div>
+
+<div class="card">
+  <h2>Checks ({{ audit.result.checks|length }})</h2>
+  <table>
+    <tr><th>Status</th><th>Check</th><th>Points</th><th>Detail</th><th>What to do</th></tr>
+    {% for c in audit.result.checks %}
+    <tr>
+      <td class="sev-{{ 'HIGH' if c.status == 'fail' else ('MEDIUM' if c.status == 'warn' else 'LOW') }}">{{ c.status.upper() }}</td>
+      <td>{{ c.title }}</td>
+      <td>{{ c.points }}/{{ c.max_points }}</td>
+      <td>{{ c.detail }}</td>
+      <td>{{ c.fix }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="signature">
+  <img src="{{ url_for('static', filename='signature.svg') }}" alt="Signature — KADIM Mohamed">
+  <p>BY: KADIM Mohamed</p>
+</div>
+</main>
+</body>
+</html>

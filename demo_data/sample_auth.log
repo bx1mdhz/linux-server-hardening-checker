@@ -1,0 +1,15 @@
+Dec  8 03:12:01 demo-shop-server sshd[1011]: Failed password for root from 203.0.113.45 port 51234 ssh2
+Dec  8 03:12:03 demo-shop-server sshd[1012]: Failed password for root from 203.0.113.45 port 51235 ssh2
+Dec  8 03:12:05 demo-shop-server sshd[1013]: Failed password for invalid user admin from 203.0.113.45 port 51236 ssh2
+Dec  8 03:12:07 demo-shop-server sshd[1014]: Failed password for root from 203.0.113.45 port 51237 ssh2
+Dec  8 03:12:09 demo-shop-server sshd[1015]: Failed password for invalid user oracle from 203.0.113.45 port 51238 ssh2
+Dec  8 03:12:11 demo-shop-server sshd[1016]: Failed password for root from 203.0.113.45 port 51239 ssh2
+Dec  8 03:12:13 demo-shop-server sshd[1017]: Failed password for invalid user test from 198.51.100.23 port 40210 ssh2
+Dec  8 03:12:15 demo-shop-server sshd[1018]: Failed password for root from 198.51.100.23 port 40211 ssh2
+Dec  8 03:12:17 demo-shop-server sshd[1019]: Failed password for invalid user ubuntu from 198.51.100.23 port 40212 ssh2
+Dec  8 03:12:19 demo-shop-server sshd[1020]: Failed password for root from 203.0.113.45 port 51240 ssh2
+Dec  8 03:13:02 demo-shop-server sshd[1021]: Accepted publickey for kadim from 192.0.2.10 port 60111 ssh2
+Dec  8 03:14:44 demo-shop-server sshd[1022]: Failed password for invalid user guest from 198.51.100.23 port 40213 ssh2
+Dec  8 03:15:00 demo-shop-server sudo: kadim : TTY=pts/0 ; PWD=/home/kadim ; USER=root ; COMMAND=/usr/bin/apt update
+Dec  8 03:20:00 demo-shop-server sshd[1023]: Failed password for root from 203.0.113.45 port 51241 ssh2
+Dec  8 03:20:02 demo-shop-server sshd[1024]: Failed password for root from 203.0.113.45 port 51242 ssh2

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Linux Server Hardening Checker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+<h1>Linux Server Hardening Checker <small>v1</small></h1>
+
+<div class="warning">
+⚠️ <strong>Legal warning:</strong> only audit a server <strong>you own</strong>
+or have <strong>written permission</strong> to audit. This tool only reads
+files on the local machine — it never scans another server, and it contains
+no exploit code.
+</div>
+
+{% if message %}<div class="message">{{ message }}</div>{% endif %}
+
+<div class="card">
+  <h2>Run an audit</h2>
+  <form action="{{ url_for('audit_demo') }}" method="post" style="display:inline">
+    <button type="submit">Run demo audit</button>
+  </form>
+  <form action="{{ url_for('audit_local') }}" method="post" style="display:inline">
+    <button type="submit">Audit this machine</button>
+  </form>
+  <p class="sub">Demo audit uses the bundled fake server snapshot.
+  “Audit this machine” reads only local files on this computer
+  (/etc/ssh/sshd_config, /etc/passwd, /etc/group, /etc/login.defs,
+  /var/log/auth.log). Nothing is sent anywhere.</p>
+</div>
+
+{% if latest %}
+<div class="card">
+  <h2>Latest audit — {{ latest.hostname }} ({{ latest.source }})</h2>
+  <div class="row">
+    <div><span class="stat">{{ latest.score }}/100</span><br><span class="sub">score</span></div>
+    <div><span class="stat">{{ latest.passed }}</span><br><span class="sub">passed</span></div>
+    <div><span class="stat">{{ latest.warned }}</span><br><span class="sub">warnings</span></div>
+    <div><span class="stat">{{ latest.failed }}</span><br><span class="sub">failed</span></div>
+  </div>
+  <div class="bar-wrap"><div class="bar" style="width: {{ latest.score }}%"></div></div>
+  <a class="btn" href="{{ url_for('audit_detail', audit_id=latest.id) }}">See all checks</a>
+  <a class="btn" href="{{ url_for('report', audit_id=latest.id) }}">Download Markdown report</a>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Past audits ({{ audits|length }})</h2>
+  {% if audits %}
+  <table>
+    <tr><th>ID</th><th>Date</th><th>Source</th><th>Server</th><th>Score</th><th>Pass / Warn / Fail</th></tr>
+    {% for a in audits %}
+    <tr>
+      <td>{{ a.id }}</td>
+      <td>{{ a.created_at }}</td>
+      <td>{{ a.source }}</td>
+      <td><a href="{{ url_for('audit_detail', audit_id=a.id) }}">{{ a.hostname }}</a></td>
+      <td><strong>{{ a.score }}/100</strong></td>
+      <td>{{ a.passed }} / {{ a.warned }} / {{ a.failed }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="sub">No audits yet — click “Run demo audit” to see one.</p>
+  {% endif %}
+</div>
+
+<div class="signature">
+  <img src="{{ url_for('static', filename='signature.svg') }}" alt="Signature — KADIM Mohamed">
+  <p>BY: KADIM Mohamed</p>
+</div>
+</main>
+</body>
+</html>
